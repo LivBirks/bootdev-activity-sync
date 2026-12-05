@@ -5,7 +5,7 @@ from pathlib import Path
 
 import requests
 
-STATE_PATH = Path(__file__).parent / "synced.json"
+STATE_FILE = "synced.json"
 
 
 class HeatmapError(Exception):
@@ -38,7 +38,7 @@ def parse_heatmap(raw: dict):
     return new_dict
 
 
-def load_state(path=STATE_PATH):
+def load_state(path):
     try:
         with open(path) as json_data:
             raw = json.load(json_data)
@@ -47,7 +47,7 @@ def load_state(path=STATE_PATH):
         return {}
 
 
-def save_state(state, path=STATE_PATH):
+def save_state(state, path):
     formatted = {dt.date.isoformat(date): count for date, count in state.items()}
     with open(path, mode="w") as json_data:
         json.dump(formatted, json_data, sort_keys=True, indent=4)
@@ -83,13 +83,22 @@ def main():
         type=dt.date.fromisoformat,
         help="only sync from this date, YYYY-MM-DD (default: all history)",
     )
+    parser.add_argument(
+        "-r",
+        "--repo",
+        type=Path,
+        required=True,
+        help="path to the git repo the activity commits go into",
+    )
     args = parser.parse_args()
+    if not (args.repo / ".git").exists():
+        parser.error(f"{args.repo} is not a git repo")
     # fetch
     raw_json = fetch_heatmap(args.username, args.timezone)
     # parse
     heatmap = parse_heatmap(raw_json)
     # compare with what's already synced
-    state = load_state(STATE_PATH)
+    state = load_state(args.repo / STATE_FILE)
     result = compute_todo(heatmap, state, args.start_date)
     if not result:
         print("Nothing to sync")

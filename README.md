@@ -1,19 +1,20 @@
 # bootdev-activity-sync
 
-Shows how many commits are owed per day, based on your Boot.dev activity heatmap. Days already synced are recorded in `activity-sync/synced.json`, so running it again never double-counts.
+Shows how many commits are owed per day, based on your Boot.dev activity heatmap. Days already synced are recorded in `synced.json` inside the activity repo, so running it again never double-counts.
 
 ## Usage
 
-Run from the `activity-sync/` folder:
+Run from the `activity-sync/` folder. `--repo` is the separate git repo the activity commits go into:
 
 ```sh
-uv run main.py <username>
-uv run main.py <username> --timezone America/New_York
-uv run main.py <username> --start-date 2026-10-01
+uv run main.py <username> --repo ../../bootdev-activity
+uv run main.py <username> --repo ../../bootdev-activity --timezone America/New_York
+uv run main.py <username> --repo ../../bootdev-activity --start-date 2026-10-01
 ```
 
 | Option | Default | Meaning |
 |---|---|---|
+| `-r`, `--repo` | required | Path to the activity repo. Its `synced.json` holds the sync state. |
 | `-t`, `--timezone` | `Europe/London` | Timezone Boot.dev uses to group activity into days. Keep it the same between runs. |
 | `-s`, `--start-date` | all history | Only count days on or after this date (`YYYY-MM-DD`). |
 

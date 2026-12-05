@@ -17,6 +17,7 @@ uv run main.py <username> --repo ../../bootdev-activity --start-date 2026-10-01
 | `-r`, `--repo` | required | Path to the activity repo. Its `synced.json` holds the sync state. |
 | `-t`, `--timezone` | `Europe/London` | Timezone Boot.dev uses to group activity into days. Keep it the same between runs. |
 | `-s`, `--start-date` | all history | Only count days on or after this date (`YYYY-MM-DD`). |
+| `-n`, `--dry-run` | off | Print each commit it would make and change nothing. |
 
 ## Development
 

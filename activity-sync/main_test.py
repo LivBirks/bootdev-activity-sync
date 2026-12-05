@@ -410,3 +410,32 @@ def test_run_sample_fixture(scratch_repo):
     run(heatmap, scratch_repo)
     expected = {date: count for date, count in heatmap.items() if count}
     assert commits_per_day(scratch_repo) == expected
+
+
+# a dry run makes no commits and writes no files
+def test_run_dry_run_changes_nothing(scratch_repo, small_heatmap):
+    run(small_heatmap, scratch_repo, dry_run=True)
+    assert git(scratch_repo, "rev-list", "--all", "--count") == "0"
+    assert sorted(path.name for path in scratch_repo.iterdir()) == [".git"]
+
+
+# a dry run on a partly synced repo leaves its state and history alone
+def test_run_dry_run_keeps_existing_state(scratch_repo):
+    date = dt.date(2026, 10, 20)
+    run({date: 2}, scratch_repo)
+    state_before = (scratch_repo / "synced.json").read_text()
+    log_before = (scratch_repo / "LOG.md").read_text()
+    run({date: 4}, scratch_repo, dry_run=True)
+    assert git(scratch_repo, "rev-list", "--count", "HEAD") == "2"
+    assert (scratch_repo / "synced.json").read_text() == state_before
+    assert (scratch_repo / "LOG.md").read_text() == log_before
+
+
+# a dry run prints the same lines a real run would write to LOG.md
+def test_run_dry_run_prints_lines(scratch_repo, capsys):
+    date = dt.date(2026, 10, 20)
+    run({date: 2}, scratch_repo, dry_run=True)
+    output = capsys.readouterr().out
+    assert "would commit: 2026-10-20 · activity 1 of 2" in output
+    assert "would commit: 2026-10-20 · activity 2 of 2" in output
+    assert "Total: 2 commits would be made across 1 days" in output

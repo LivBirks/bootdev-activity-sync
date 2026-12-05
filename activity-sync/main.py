@@ -94,7 +94,7 @@ def make_commit(repo, date, n, total):
     )
 
 
-def run(heatmap, repo, start_date=None):
+def run(heatmap, repo, start_date=None, dry_run=False):
     state_path = repo / STATE_FILE
     state = load_state(state_path)
     todo = compute_todo(heatmap, state, start_date)
@@ -105,11 +105,17 @@ def run(heatmap, repo, start_date=None):
         total = heatmap[date]
         # continue numbering from what's already synced, e.g. 3, 4, 5 of 5
         for n in range(state.get(date, 0) + 1, total + 1):
+            if dry_run:
+                # nothing is written: no LOG.md, no synced.json, no git
+                print(f"would commit: {format_line(date, n, total)}")
+                continue
             state[date] = n
             save_state(state, state_path)
             make_commit(repo, date, n, total)
-        print(f"{date}: {owed}")
-    print(f"Total: {sum(todo.values())} commits made across {len(todo)} days")
+        if not dry_run:
+            print(f"{date}: {owed}")
+    verb = "would be made" if dry_run else "made"
+    print(f"Total: {sum(todo.values())} commits {verb} across {len(todo)} days")
 
 
 def main():
@@ -138,12 +144,18 @@ def main():
         required=True,
         help="path to the git repo the activity commits go into",
     )
+    parser.add_argument(
+        "-n",
+        "--dry-run",
+        action="store_true",
+        help="print what would be committed and change nothing",
+    )
     args = parser.parse_args()
     if not (args.repo / ".git").exists():
         parser.error(f"{args.repo} is not a git repo")
     raw_json = fetch_heatmap(args.username, args.timezone)
     heatmap = parse_heatmap(raw_json)
-    run(heatmap, args.repo, args.start_date)
+    run(heatmap, args.repo, args.start_date, args.dry_run)
 
 
 if __name__ == "__main__":

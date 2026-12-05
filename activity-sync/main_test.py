@@ -1,5 +1,6 @@
 import datetime as dt
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -9,6 +10,7 @@ from main import (
     compute_todo,
     format_line,
     load_state,
+    make_commit,
     parse_heatmap,
     save_state,
 )
@@ -262,3 +264,70 @@ def test_format_line():
 # single digit months and days are zero padded
 def test_format_line_zero_padded():
     assert format_line(dt.date(2026, 1, 5), 1, 1) == "2026-01-05 · activity 1 of 1"
+
+
+@pytest.fixture
+def scratch_repo(tmp_path):
+    # a throwaway repo with a fake identity, so nothing can reach a real graph
+    for command in (
+        ["git", "init", "--quiet"],
+        ["git", "config", "user.email", "test@example.com"],
+        ["git", "config", "user.name", "Test"],
+        ["git", "config", "commit.gpgsign", "false"],
+    ):
+        subprocess.run(command, cwd=tmp_path, check=True)
+    return tmp_path
+
+
+def git(repo, *args):
+    result = subprocess.run(
+        ["git", *args], cwd=repo, check=True, capture_output=True, text=True
+    )
+    return result.stdout.strip()
+
+
+# one commit is dated midday on the given day, for both author and committer
+def test_make_commit_dates(scratch_repo):
+    save_state({dt.date(2026, 10, 20): 1}, scratch_repo / "synced.json")
+    make_commit(scratch_repo, dt.date(2026, 10, 20), 1, 3)
+    midday = dt.datetime(2026, 10, 20, 12, tzinfo=dt.UTC)
+    # git prints UTC as Z, so compare datetimes rather than strings
+    for field in ("%aI", "%cI"):
+        stamp = git(scratch_repo, "log", "-1", f"--format={field}")
+        assert dt.datetime.fromisoformat(stamp) == midday
+
+
+# the commit message is the log line
+def test_make_commit_message(scratch_repo):
+    save_state({dt.date(2026, 10, 20): 1}, scratch_repo / "synced.json")
+    make_commit(scratch_repo, dt.date(2026, 10, 20), 1, 3)
+    assert (
+        git(scratch_repo, "log", "-1", "--format=%s") == "2026-10-20 · activity 1 of 3"
+    )
+
+
+# LOG.md and synced.json both go into the same commit
+def test_make_commit_includes_state(scratch_repo):
+    save_state({dt.date(2026, 10, 20): 1}, scratch_repo / "synced.json")
+    make_commit(scratch_repo, dt.date(2026, 10, 20), 1, 3)
+    files = git(scratch_repo, "show", "--name-only", "--format=", "HEAD").splitlines()
+    assert sorted(files) == ["LOG.md", "synced.json"]
+    assert git(scratch_repo, "status", "--porcelain") == ""
+
+
+# each commit appends a line to LOG.md rather than replacing it
+def test_make_commit_appends(scratch_repo):
+    date = dt.date(2026, 10, 20)
+    for n in (1, 2):
+        save_state({date: n}, scratch_repo / "synced.json")
+        make_commit(scratch_repo, date, n, 2)
+    assert (scratch_repo / "LOG.md").read_text() == (
+        "2026-10-20 · activity 1 of 2\n2026-10-20 · activity 2 of 2\n"
+    )
+    assert git(scratch_repo, "rev-list", "--count", "HEAD") == "2"
+
+
+# a failed git command raises instead of carrying on quietly
+def test_make_commit_without_state_raises(scratch_repo):
+    with pytest.raises(subprocess.CalledProcessError):
+        make_commit(scratch_repo, dt.date(2026, 10, 20), 1, 1)

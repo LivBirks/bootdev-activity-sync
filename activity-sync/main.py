@@ -1,11 +1,14 @@
 import argparse
 import datetime as dt
 import json
+import os
+import subprocess
 from pathlib import Path
 
 import requests
 
 STATE_FILE = "synced.json"
+LOG_FILE = "LOG.md"
 
 
 class HeatmapError(Exception):
@@ -70,6 +73,25 @@ def compute_todo(activity, state, start_date=None):
 
 def format_line(date, n, total):
     return f"{date} · activity {n} of {total}"
+
+
+def make_commit(repo, date, n, total):
+    # state must already be saved: synced.json goes in this commit so
+    # recording progress never needs an extra commit dated today
+    line = format_line(date, n, total)
+    with open(repo / LOG_FILE, mode="a") as log:
+        log.write(line + "\n")
+    # midday UTC stays on the same date in every timezone GitHub might show
+    timestamp = f"{date}T12:00:00+00:00"
+    env = {
+        **os.environ,
+        "GIT_AUTHOR_DATE": timestamp,
+        "GIT_COMMITTER_DATE": timestamp,
+    }
+    subprocess.run(["git", "add", LOG_FILE, STATE_FILE], cwd=repo, check=True)
+    subprocess.run(
+        ["git", "commit", "--quiet", "-m", line], cwd=repo, env=env, check=True
+    )
 
 
 def main():

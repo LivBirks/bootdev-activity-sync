@@ -1,6 +1,7 @@
 import datetime as dt
 import json
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -12,6 +13,7 @@ from main import (
     load_state,
     make_commit,
     parse_heatmap,
+    run,
     save_state,
 )
 
@@ -331,3 +333,80 @@ def test_make_commit_appends(scratch_repo):
 def test_make_commit_without_state_raises(scratch_repo):
     with pytest.raises(subprocess.CalledProcessError):
         make_commit(scratch_repo, dt.date(2026, 10, 20), 1, 1)
+
+
+@pytest.fixture
+def small_heatmap():
+    return {
+        dt.date(2026, 10, 20): 2,
+        dt.date(2026, 10, 18): 3,
+        dt.date(2026, 10, 19): 0,
+        dt.date(2026, 10, 21): 1,
+    }
+
+
+def commits_per_day(repo):
+    dates = git(repo, "log", "--format=%ad", "--date=short").splitlines()
+    return Counter(dt.date.fromisoformat(date) for date in dates)
+
+
+# each day gets as many commits as boot.dev says, and no commits on empty days
+def test_run_commits_per_day(scratch_repo, small_heatmap):
+    run(small_heatmap, scratch_repo)
+    expected = {date: count for date, count in small_heatmap.items() if count}
+    assert commits_per_day(scratch_repo) == expected
+
+
+# commits are made oldest first
+def test_run_oldest_first(scratch_repo, small_heatmap):
+    run(small_heatmap, scratch_repo)
+    dates = git(scratch_repo, "log", "--reverse", "--format=%ad", "--date=short")
+    assert dates.splitlines() == sorted(dates.splitlines())
+
+
+# the state file ends up matching boot.dev and is committed, not left dirty
+def test_run_saves_state(scratch_repo, small_heatmap):
+    run(small_heatmap, scratch_repo)
+    expected = {date: count for date, count in small_heatmap.items() if count}
+    assert load_state(scratch_repo / "synced.json") == expected
+    assert git(scratch_repo, "status", "--porcelain") == ""
+
+
+# running again makes no new commits
+def test_run_twice_makes_nothing_new(scratch_repo, small_heatmap):
+    run(small_heatmap, scratch_repo)
+    before = git(scratch_repo, "rev-list", "--count", "HEAD")
+    run(small_heatmap, scratch_repo)
+    assert git(scratch_repo, "rev-list", "--count", "HEAD") == before
+
+
+# a partly synced day continues its numbering and only makes the missing commits
+def test_run_continues_partly_synced(scratch_repo):
+    date = dt.date(2026, 10, 20)
+    run({date: 2}, scratch_repo)
+    run({date: 4}, scratch_repo)
+    assert commits_per_day(scratch_repo) == {date: 4}
+    assert (scratch_repo / "LOG.md").read_text().splitlines() == [
+        "2026-10-20 · activity 1 of 2",
+        "2026-10-20 · activity 2 of 2",
+        "2026-10-20 · activity 3 of 4",
+        "2026-10-20 · activity 4 of 4",
+    ]
+
+
+# days before start_date are not committed
+def test_run_start_date(scratch_repo, small_heatmap):
+    run(small_heatmap, scratch_repo, start_date=dt.date(2026, 10, 20))
+    assert commits_per_day(scratch_repo) == {
+        dt.date(2026, 10, 20): 2,
+        dt.date(2026, 10, 21): 1,
+    }
+
+
+# the full sample fixture matches day for day
+@pytest.mark.slow
+def test_run_sample_fixture(scratch_repo):
+    heatmap = parse_heatmap(load_fixture("heatmap_sample.json"))
+    run(heatmap, scratch_repo)
+    expected = {date: count for date, count in heatmap.items() if count}
+    assert commits_per_day(scratch_repo) == expected

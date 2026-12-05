@@ -94,6 +94,24 @@ def make_commit(repo, date, n, total):
     )
 
 
+def run(heatmap, repo, start_date=None):
+    state_path = repo / STATE_FILE
+    state = load_state(state_path)
+    todo = compute_todo(heatmap, state, start_date)
+    if not todo:
+        print("Nothing to sync")
+        return
+    for date, owed in sorted(todo.items()):
+        total = heatmap[date]
+        # continue numbering from what's already synced, e.g. 3, 4, 5 of 5
+        for n in range(state.get(date, 0) + 1, total + 1):
+            state[date] = n
+            save_state(state, state_path)
+            make_commit(repo, date, n, total)
+        print(f"{date}: {owed}")
+    print(f"Total: {sum(todo.values())} commits made across {len(todo)} days")
+
+
 def main():
     parser = argparse.ArgumentParser(
         prog="BootdevActivitySync",
@@ -123,19 +141,9 @@ def main():
     args = parser.parse_args()
     if not (args.repo / ".git").exists():
         parser.error(f"{args.repo} is not a git repo")
-    # fetch
     raw_json = fetch_heatmap(args.username, args.timezone)
-    # parse
     heatmap = parse_heatmap(raw_json)
-    # compare with what's already synced
-    state = load_state(args.repo / STATE_FILE)
-    result = compute_todo(heatmap, state, args.start_date)
-    if not result:
-        print("Nothing to sync")
-        return
-    for date, owed in sorted(result.items()):
-        print(f"{date}: {owed}")
-    print(f"Total: {sum(result.values())} commits owed across {len(result)} days")
+    run(heatmap, args.repo, args.start_date)
 
 
 if __name__ == "__main__":

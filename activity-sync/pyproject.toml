@@ -12,3 +12,6 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.4",
 ]
+
+[tool.pytest.ini_options]
+markers = ["slow: makes hundreds of real git commits (skip with -m 'not slow')"]

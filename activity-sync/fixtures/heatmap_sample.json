@@ -1,253 +1,833 @@
 {
   "data": {
-    "calendar": [
+    "days": [
       {
-        "date": "2026-08-15T00:00:00Z",
-        "count": 24
+        "date": "2026-08-15",
+        "lessons": 23,
+        "challenges": 1,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-16T00:00:00Z",
-        "count": 82
+        "date": "2026-08-16",
+        "lessons": 81,
+        "challenges": 1,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-17T00:00:00Z",
-        "count": 17
+        "date": "2026-08-17",
+        "lessons": 17,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-18T00:00:00Z",
-        "count": 22
+        "date": "2026-08-18",
+        "lessons": 19,
+        "challenges": 3,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-19T00:00:00Z",
-        "count": 30
+        "date": "2026-08-19",
+        "lessons": 30,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-20T00:00:00Z",
-        "count": 18
+        "date": "2026-08-20",
+        "lessons": 17,
+        "challenges": 1,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-21T00:00:00Z",
-        "count": 1
+        "date": "2026-08-21",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-22T00:00:00Z",
-        "count": 28
+        "date": "2026-08-22",
+        "lessons": 28,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-23T00:00:00Z",
-        "count": 1
+        "date": "2026-08-23",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-24T00:00:00Z",
-        "count": 1
+        "date": "2026-08-24",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-25T00:00:00Z",
-        "count": 1
+        "date": "2026-08-25",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-27T00:00:00Z",
-        "count": 3
+        "date": "2026-08-26",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
       },
       {
-        "date": "2026-08-28T00:00:00Z",
-        "count": 2
+        "date": "2026-08-27",
+        "lessons": 3,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-30T00:00:00Z",
-        "count": 1
+        "date": "2026-08-28",
+        "lessons": 2,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-31T00:00:00Z",
-        "count": 21
+        "date": "2026-08-29",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
       },
       {
-        "date": "2026-09-01T00:00:00Z",
-        "count": 31
+        "date": "2026-08-30",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-02T00:00:00Z",
-        "count": 2
+        "date": "2026-08-31",
+        "lessons": 21,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-03T00:00:00Z",
-        "count": 5
+        "date": "2026-09-01",
+        "lessons": 29,
+        "challenges": 2,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-06T00:00:00Z",
-        "count": 11
+        "date": "2026-09-02",
+        "lessons": 2,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-07T00:00:00Z",
-        "count": 1
+        "date": "2026-09-03",
+        "lessons": 5,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-08T00:00:00Z",
-        "count": 5
+        "date": "2026-09-04",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
       },
       {
-        "date": "2026-09-09T00:00:00Z",
-        "count": 1
+        "date": "2026-09-05",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
       },
       {
-        "date": "2026-09-10T00:00:00Z",
-        "count": 1
+        "date": "2026-09-06",
+        "lessons": 11,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-11T00:00:00Z",
-        "count": 2
+        "date": "2026-09-07",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-12T00:00:00Z",
-        "count": 18
+        "date": "2026-09-08",
+        "lessons": 5,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-14T00:00:00Z",
-        "count": 4
+        "date": "2026-09-09",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-15T00:00:00Z",
-        "count": 1
+        "date": "2026-09-10",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-17T00:00:00Z",
-        "count": 2
+        "date": "2026-09-11",
+        "lessons": 2,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-18T00:00:00Z",
-        "count": 4
+        "date": "2026-09-12",
+        "lessons": 18,
+        "challenges": 0,
+        "commitsByProvider": {
+          "github": 4
+        },
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-20T00:00:00Z",
-        "count": 20
+        "date": "2026-09-13",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
       },
       {
-        "date": "2026-09-21T00:00:00Z",
-        "count": 8
+        "date": "2026-09-14",
+        "lessons": 4,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-22T00:00:00Z",
-        "count": 3
+        "date": "2026-09-15",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-23T00:00:00Z",
-        "count": 1
+        "date": "2026-09-16",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
       },
       {
-        "date": "2026-09-25T00:00:00Z",
-        "count": 8
+        "date": "2026-09-17",
+        "lessons": 2,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-26T00:00:00Z",
-        "count": 2
+        "date": "2026-09-18",
+        "lessons": 4,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-09-29T00:00:00Z",
-        "count": 2
+        "date": "2026-09-19",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
       },
       {
-        "date": "2026-09-30T00:00:00Z",
-        "count": 6
+        "date": "2026-09-20",
+        "lessons": 20,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-10-01T00:00:00Z",
-        "count": 3
+        "date": "2026-09-21",
+        "lessons": 8,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-10-03T00:00:00Z",
-        "count": 7
+        "date": "2026-09-22",
+        "lessons": 3,
+        "challenges": 0,
+        "commitsByProvider": {
+          "github": 2
+        },
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-10-04T00:00:00Z",
-        "count": 1
+        "date": "2026-09-23",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-10-05T00:00:00Z",
-        "count": 1
+        "date": "2026-09-24",
+        "lessons": 0,
+        "challenges": 0,
+        "commitsByProvider": {
+          "github": 1
+        },
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-10-07T00:00:00Z",
-        "count": 1
+        "date": "2026-09-25",
+        "lessons": 8,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-10-09T00:00:00Z",
-        "count": 8
+        "date": "2026-09-26",
+        "lessons": 2,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-10-10T00:00:00Z",
-        "count": 13
+        "date": "2026-09-27",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
       },
       {
-        "date": "2026-10-11T00:00:00Z",
-        "count": 5
+        "date": "2026-09-28",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
       },
       {
-        "date": "2026-10-13T00:00:00Z",
-        "count": 1
+        "date": "2026-09-29",
+        "lessons": 2,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-10-14T00:00:00Z",
-        "count": 7
+        "date": "2026-09-30",
+        "lessons": 6,
+        "challenges": 0,
+        "commitsByProvider": {
+          "github": 1
+        },
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-10-15T00:00:00Z",
-        "count": 1
+        "date": "2026-10-01",
+        "lessons": 3,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-10-16T00:00:00Z",
-        "count": 1
+        "date": "2026-10-02",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
       },
       {
-        "date": "2026-10-17T00:00:00Z",
-        "count": 13
+        "date": "2026-10-03",
+        "lessons": 7,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-10-18T00:00:00Z",
-        "count": 8
+        "date": "2026-10-04",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-10-19T00:00:00Z",
-        "count": 6
+        "date": "2026-10-05",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-10-20T00:00:00Z",
-        "count": 4
+        "date": "2026-10-06",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": true,
+        "ember": false
       },
       {
-        "date": "2026-10-21T00:00:00Z",
-        "count": 5
+        "date": "2026-10-07",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-08",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": true,
+        "ember": false
+      },
+      {
+        "date": "2026-10-09",
+        "lessons": 8,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-10",
+        "lessons": 13,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-11",
+        "lessons": 5,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-12",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
+      },
+      {
+        "date": "2026-10-13",
+        "lessons": 1,
+        "challenges": 0,
+        "commitsByProvider": {
+          "github": 3
+        },
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-14",
+        "lessons": 5,
+        "challenges": 2,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-15",
+        "lessons": 0,
+        "challenges": 1,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-16",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-17",
+        "lessons": 13,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-18",
+        "lessons": 8,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-19",
+        "lessons": 6,
+        "challenges": 0,
+        "commitsByProvider": {
+          "github": 2
+        },
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-20",
+        "lessons": 4,
+        "challenges": 0,
+        "commitsByProvider": {
+          "github": 4
+        },
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-21",
+        "lessons": 5,
+        "challenges": 0,
+        "commitsByProvider": {
+          "github": 1
+        },
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-22",
+        "lessons": 2,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-23",
+        "lessons": 4,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-24",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-25",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
+      },
+      {
+        "date": "2026-10-26",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-27",
+        "lessons": 8,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-28",
+        "lessons": 3,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-29",
+        "lessons": 10,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-30",
+        "lessons": 13,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-10-31",
+        "lessons": 14,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-01",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-02",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-03",
+        "lessons": 7,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-04",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-05",
+        "lessons": 2,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-06",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-07",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-08",
+        "lessons": 5,
+        "challenges": 0,
+        "commitsByProvider": {
+          "github": 6
+        },
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-09",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-10",
+        "lessons": 3,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-11",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-12",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-13",
+        "lessons": 0,
+        "challenges": 1,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-14",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
+      },
+      {
+        "date": "2026-11-15",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": true
+      },
+      {
+        "date": "2026-11-16",
+        "lessons": 2,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-17",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-18",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-19",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": true,
+        "ember": false
+      },
+      {
+        "date": "2026-11-20",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-21",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": true,
+        "ember": false
+      },
+      {
+        "date": "2026-11-22",
+        "lessons": 5,
+        "challenges": 0,
+        "commitsByProvider": {
+          "github": 3
+        },
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-23",
+        "lessons": 3,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-24",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-25",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-26",
+        "lessons": 2,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-11-27",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": true,
+        "ember": false
+      },
+      {
+        "date": "2026-11-28",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": true,
+        "ember": false
+      },
+      {
+        "date": "2026-11-29",
+        "lessons": 0,
+        "challenges": 0,
+        "frozenFlame": true,
+        "ember": false
+      },
+      {
+        "date": "2026-11-30",
+        "lessons": 1,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-12-01",
+        "lessons": 2,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-12-02",
+        "lessons": 4,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-12-03",
+        "lessons": 2,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-12-04",
+        "lessons": 4,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
+      },
+      {
+        "date": "2026-12-05",
+        "lessons": 11,
+        "challenges": 0,
+        "frozenFlame": false,
+        "ember": false
       }
     ],
-    "githubCommits": [
-      {
-        "date": "2026-09-12T00:00:00Z",
-        "count": 4
-      },
-      {
-        "date": "2026-10-19T00:00:00Z",
-        "count": 2
-      },
-      {
-        "date": "2026-09-22T00:00:00Z",
-        "count": 2
-      },
-      {
-        "date": "2026-10-13T00:00:00Z",
-        "count": 3
-      },
-      {
-        "date": "2026-09-24T00:00:00Z",
-        "count": 1
-      },
-      {
-        "date": "2026-09-30T00:00:00Z",
-        "count": 1
-      },
-      {
-        "date": "2026-10-20T00:00:00Z",
-        "count": 4
-      }
-    ]
+    "endDate": "2026-12-05",
+    "streak": {
+      "startDate": "2026-08-15",
+      "days": 92
+    }
   },
   "status": "success"
 }

@@ -33,17 +33,28 @@ uv run ruff check .      # lint
 ```
 {
   "data": {
-    "calendar": [
+    "days": [
       {
-        "date": "2026-08-15T00:00:00Z",
-        "count": 24
+        "date": "2026-08-15",
+        "lessons": 23,
+        "challenges": 1,
+        "frozenFlame": false,
+        "ember": false
       },
       {
-        "date": "2026-08-16T00:00:00Z",
-        "count": 82
+        "date": "2026-09-12",
+        "lessons": 18,
+        "challenges": 0,
+        "commitsByProvider": { "github": 4 },
+        "frozenFlame": false,
+        "ember": false
       }
-    ]
+    ],
+    "endDate": "2026-12-05",
+    "streak": { "startDate": "2026-08-15", "days": 92 }
   },
   "status": "success"
 }
 ```
+
+A day's activity is `lessons + challenges`. `commitsByProvider` is ignored, so commits made by this script are never counted back in. Before December 2026 the API returned `data.calendar` with a single `count` per day; that shape is now rejected with `HeatmapError`.

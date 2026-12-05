@@ -1,6 +1,11 @@
 {
   "data": {
-    "calendar": []
+    "days": [],
+    "endDate": "2026-12-05",
+    "streak": {
+      "startDate": "2026-12-05",
+      "days": 0
+    }
   },
   "status": "success"
 }

@@ -22,18 +22,22 @@ def fetch_heatmap(username: str, timezone: str) -> dict:
 
 
 def parse_heatmap(raw: dict):
-    if "data" not in raw or "calendar" not in raw["data"]:
+    # a day's activity is lessons + challenges; commitsByProvider is left out,
+    # otherwise the commits this script makes would be counted back in
+    if "data" not in raw or "days" not in raw["data"]:
         raise HeatmapError("data shape not valid")
-    if not raw["data"]["calendar"]:
+    if not raw["data"]["days"]:
         raise HeatmapError("No calendar data")
     if not all(
-        "date" in entry and "count" in entry and type(entry["count"]) == int
-        for entry in raw["data"]["calendar"]
+        type(day.get("date")) is str
+        and type(day.get("lessons")) is int
+        and type(day.get("challenges")) is int
+        for day in raw["data"]["days"]
     ):
         raise HeatmapError("invalid data")
     new_dict = {
-        dt.datetime.fromisoformat(item["date"]).date(): item["count"]
-        for item in raw["data"]["calendar"]
+        dt.date.fromisoformat(day["date"]): day["lessons"] + day["challenges"]
+        for day in raw["data"]["days"]
     }
     return new_dict
 

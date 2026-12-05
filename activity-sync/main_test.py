@@ -34,6 +34,30 @@ def test_parse_heatmap_empty_raises():
         parse_heatmap(load_fixture("heatmap_sample_empty.json"))
 
 
+# lessons and challenges are added together, github commits are not counted
+def test_parse_heatmap_counts_lessons_and_challenges():
+    raw = {
+        "data": {
+            "days": [
+                {
+                    "date": "2026-09-12",
+                    "lessons": 18,
+                    "challenges": 2,
+                    "commitsByProvider": {"github": 4},
+                }
+            ]
+        }
+    }
+    assert parse_heatmap(raw) == {dt.date(2026, 9, 12): 20}
+
+
+# the old calendar shape from before the API changed raises
+def test_parse_heatmap_old_shape_raises():
+    raw = {"data": {"calendar": [{"date": "2026-08-15T00:00:00Z", "count": 24}]}}
+    with pytest.raises(HeatmapError, match="data shape not valid"):
+        parse_heatmap(raw)
+
+
 # a missing state file means nothing synced yet
 def test_load_state_missing_file(tmp_path):
     result = load_state(tmp_path / "missing.json")

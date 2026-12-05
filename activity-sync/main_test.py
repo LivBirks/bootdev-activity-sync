@@ -4,7 +4,14 @@ from pathlib import Path
 
 import pytest
 
-from main import HeatmapError, compute_todo, load_state, parse_heatmap, save_state
+from main import (
+    HeatmapError,
+    compute_todo,
+    format_line,
+    load_state,
+    parse_heatmap,
+    save_state,
+)
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -245,3 +252,13 @@ def test_compute_todo_start_date():
 def test_compute_todo_no_start_date():
     activity = {dt.date(2020, 1, 1): 2, dt.date(2026, 11, 1): 3}
     assert compute_todo(activity, {}, start_date=None) == activity
+
+
+# the log line shows the date and which activity of the day it is
+def test_format_line():
+    assert format_line(dt.date(2026, 10, 20), 2, 3) == "2026-10-20 · activity 2 of 3"
+
+
+# single digit months and days are zero padded
+def test_format_line_zero_padded():
+    assert format_line(dt.date(2026, 1, 5), 1, 1) == "2026-01-05 · activity 1 of 1"

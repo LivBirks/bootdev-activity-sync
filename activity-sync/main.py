@@ -68,6 +68,10 @@ def compute_todo(activity, state, start_date=None):
     return result
 
 
+def format_line(date, n, total):
+    return f"{date} · activity {n} of {total}"
+
+
 def main():
     parser = argparse.ArgumentParser(
         prog="BootdevActivitySync",
